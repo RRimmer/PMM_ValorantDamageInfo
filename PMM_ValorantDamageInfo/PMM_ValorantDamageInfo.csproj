@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Library</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AssemblyName>PMM_ValorantDamageInfo</AssemblyName>
+        <RootNamespace>PMM_ValorantDamageInfo</RootNamespace>
+        <Version>0.1.1</Version>
+        <Authors>Rimmer</Authors>
+        <!-- MySqlConnector / Microsoft.Data.Sqlite (K4 statistics) are shipped next to the plugin. -->
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+        <!-- CounterStrikeSharp finds SQLite's native library through PMM_ValorantDamageInfo.deps.json. -->
+        <GenerateDependencyFile>true</GenerateDependencyFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="CounterStrikeSharp.API" Version="1.0.377">
+            <ExcludeAssets>runtime</ExcludeAssets>
+        </PackageReference>
+        <!--
+          The same SQLite packages as K4-System 8.2.2: CS2's Linux runtime has glibc 2.31, and
+          SQLitePCLRaw.lib.e_sqlite3 2.1.12+ needs 2.34. Plugin.K4Db selects the provider itself.
+        -->
+        <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.12" />
+        <PackageReference Include="SQLitePCLRaw.provider.e_sqlite3" Version="2.1.12" />
+        <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.11" />
+        <PackageReference Include="MySqlConnector" Version="2.6.2" />
+        <!-- Supplied by PMM in shared/MenuManagerApi on the server. -->
+        <ProjectReference Include="../MenuManagerApi/MenuManagerApi.csproj">
+            <Private>false</Private>
+        </ProjectReference>
+        <!-- K4-SharedApi.dll must live only in shared/K4-SharedApi (installed by K4-System). -->
+        <ProjectReference Include="../K4-SharedApi/K4-SharedApi.csproj">
+            <Private>false</Private>
+        </ProjectReference>
+    </ItemGroup>
+
+    <!-- Only read-only SELECTs of K4's own tables run through SQLite here (see K4-System.csproj). -->
+    <ItemGroup>
+        <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-2m69-gcr7-jv3q" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="lang\*.json" CopyToOutputDirectory="PreserveNewest" />
+        <EmbeddedResource Include="../tools/portraits.json" LogicalName="VDI.Portraits" />
+    </ItemGroup>
+
+    <!-- CS2 dedicated servers run on Linux or Windows x64, other SQLite native builds are left out. -->
+    <Target Name="RemoveUnusedNativeRuntimes" AfterTargets="Build">
+        <ItemGroup>
+            <UnusedRuntimeDirectories Include="$([System.IO.Directory]::GetDirectories('$(OutputPath)runtimes'))"
+                Condition="Exists('$(OutputPath)runtimes')"
+                Exclude="$(OutputPath)runtimes\linux-x64;$(OutputPath)runtimes\win-x64;$(OutputPath)runtimes/linux-x64;$(OutputPath)runtimes/win-x64" />
+        </ItemGroup>
+        <RemoveDir Directories="@(UnusedRuntimeDirectories)" />
+    </Target>
+
+</Project>
