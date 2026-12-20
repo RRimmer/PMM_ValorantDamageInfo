@@ -26,3 +26,6 @@ players.json.tmp
 *.db-*
 .env
 release-staging/
+
+# Local drafts for manual publication in GitHub Releases
+RELEASE-*.md

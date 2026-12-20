@@ -9,7 +9,7 @@
   <a href="https://genesis-cs.space/menuconstructor/menumanager/plugins/"><img src="images/pmm_valorantdamageinfo.png" width="100%" alt="PMM Valorant Damage Info for CS2"></a>
 </p>
 
-[English](#english) · [Русский](#русский) · [Installation / Установка](INSTALL.md) · [0.1.1](RELEASE-0.1.1.md)
+[English](#english) · [Русский](#русский) · [Installation / Установка](INSTALL.md) · [0.1.1](CHANGELOG.md#011)
 
 ## English
 
@@ -33,6 +33,16 @@
 | `!vdi test medal` | Preview a portrait style without changing your preference |
 
 <br clear="right">
+
+### Steam Workshop addon
+
+The client addon is already available on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3823363089). To use it without building it yourself, add this line to your MultiAddonManager configuration.
+
+```cfg
+mm_extra_addons "3823363089"
+```
+
+If you already use `mm_extra_addons`, add `3823363089` to the existing list and keep your other addon IDs.
 
 ### Build and modify
 
@@ -67,6 +77,16 @@ See [INSTALL.md](INSTALL.md#english) for server paths, addon setup and verificat
 | **R** / `!vdi hide` | Скрыть или развернуть открытую сводку |
 | `!vdi test` | Посмотреть пример на 20 секунд |
 | `!vdi test medal` | Посмотреть вариант с медалью без сохранения выбора |
+
+### Аддон в Steam Workshop
+
+Клиентский аддон уже загружен в [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3823363089). Чтобы подключить его без самостоятельной сборки, добавьте в конфиг MultiAddonManager следующую строку.
+
+```cfg
+mm_extra_addons "3823363089"
+```
+
+Если у вас уже задан `mm_extra_addons`, добавьте `3823363089` в существующий список, сохранив ID остальных аддонов.
 
 ### Сборка и доработка
 

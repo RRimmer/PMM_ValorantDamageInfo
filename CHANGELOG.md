@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.1.1](RELEASE-0.1.1.md)
+## 0.1.1
 
 - Added round-end reports for survivors and previous-round reports during freeze time. Late kills and assists update the report.
 - Added the personal PMM menu with persistent settings, a four-slot K4 banner and a reset option. Panorama shows each selected value once.
